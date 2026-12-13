@@ -4,6 +4,10 @@
 
 OBREA é uma skill unificada para Codex que coordena ferramentas existentes de análise autorizada de software, observação visual, reconstrução independente e verificação. Não substitui os motores originais nem reivindica autoria sobre eles.
 
+## Prompt modelo — máximo desempenho
+
+Use o **[MASTER PROMPT](MASTER_PROMPT.md)**: um modelo reutilizável para ChatGPT, Codex e Claude Code, com planejamento, seleção de módulos, fidelidade visual e dinâmica, refinamento, validação e gestão de recursos. Copie o prompt, preencha seu objetivo e utilize-o com a OBREA disponível no ambiente. Ele não instala ferramentas nem altera limites de processamento.
+
 ## O que a OBREA acrescenta (v0.1.1)
 
 | Recurso | Implementação atual |
