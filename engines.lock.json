@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "engines": {
+    "rea": {
+      "repository": "https://github.com/morluto/rea.git",
+      "commit": "a6ea758ecd94d42e3d00d5ca3b86e27dc166d7ab",
+      "skill": ".agents/skills/reverse-engineer-anything/SKILL.md"
+    },
+    "companion": {
+      "repository": "https://github.com/ShadowSwaps/REA-Reconstruction-Companion.git",
+      "commit": "9822c4fe5d2c9bd1b9483134378f91caa7ab521e",
+      "skill": "skills/rea-reconstruction-companion/SKILL.md"
+    },
+    "games": {
+      "repository": "https://github.com/erkamyaman/rea-games.git",
+      "commit": "d84148b6e0a74bff9b5f97bae7a3e8e561b3bf9d",
+      "skill": "skills/rea-games/SKILL.md"
+    },
+    "craft": {
+      "repository": "https://github.com/storytold/craft-anything.git",
+      "commit": "44e20e77260cdfd717e6b3e070876cf05fb4c7dd",
+      "version": "0.7.0",
+      "windowsX64": {
+        "url": "https://github.com/storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-windows-x64-portable.zip",
+        "sha256": "f42ee5bd9b52049579d666de43592305c8a1978a7155a8ea653c0d745f038bf8",
+        "cli": "craft-anything-0.7.0-windows-x64-portable/craft-anything-cli.exe"
+      }
+    }
+  }
+}
