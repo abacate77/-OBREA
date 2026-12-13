@@ -28,3 +28,4 @@ cache/
 resource-job.lock
 update-trust.json
 verified-update-*/
+dependency-install.lock

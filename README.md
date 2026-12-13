@@ -103,3 +103,11 @@ See [CORE_SYSTEMS.md](CORE_SYSTEMS.md) for AutoRefine, persistent per-session me
 ## v0.2.3 - advanced systems
 
 See [ADVANCED_SYSTEMS.md](ADVANCED_SYSTEMS.md) for the twelve integrated systems and their limits. Run `node obunga.mjs advanced-selftest` for the controlled regression. Signed local update staging is implemented; production distribution remains disabled until key provisioning and installation validation.
+
+## v0.2.4 - consolidated dependency approval
+
+See [DEPENDENCY_CONSENT.md](DEPENDENCY_CONSENT.md). A read-only preflight collects all relevant missing tools and external requirements in one plan. Only explicitly approved catalog groups are installed; denied or manual items stay untouched. Run `node obunga.mjs dependency-selftest` to test the consent gate without installing anything.
+
+## v0.2.5 - motion and interaction fidelity
+
+See [MOTION_INPUT.md](MOTION_INPUT.md) for bounded video tracking, mobile browser touch replay and owned Windows key replay. Run `node obunga.mjs motion-input-selftest` for controlled tests. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for expanded upstream attribution. Native Android gesture automation and general-purpose input recording are not certified.

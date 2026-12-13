@@ -1,9 +1,11 @@
-param([string]$Root=(Join-Path $env:LOCALAPPDATA 'ObungaREA'))
+param([string]$Root=(Join-Path $env:LOCALAPPDATA 'ObungaREA'),[string]$OnlyId)
 $ErrorActionPreference='Stop'
 $lock=Get-Content (Join-Path $PSScriptRoot 'modules.lock.json') -Raw | ConvertFrom-Json
 $dir=Join-Path $Root 'modules'
 New-Item -ItemType Directory -Force $dir|Out-Null
+if($OnlyId -and !(@($lock.entries | Where-Object {$_.kind -eq 'reference' -and $_.id -ceq $OnlyId}).Count -eq 1)){throw 'Unknown reference ID'}
 foreach($item in $lock.entries){
+ if($OnlyId -and $item.id -cne $OnlyId){continue}
  if($item.kind -ne 'reference'){continue}
  $target=Join-Path $dir $item.id
  try{
@@ -30,6 +32,6 @@ foreach($item in $lock.entries){
   $missing=@($item.paths|Where-Object {!(Test-Path (Join-Path $target $_))})
   if($missing.Count){throw ('Missing paths: '+($missing -join ', '))}
   Write-Output ('REFERENCE_OK '+$item.id+' '+$head)
- }catch{Write-Output ('REFERENCE_FAILED '+$item.id+' '+$_.Exception.Message)}
+ }catch{Write-Output ('REFERENCE_FAILED '+$item.id+' '+$_.Exception.Message); if($OnlyId){throw}}
 }
 # Checkouts are inert reference materials; this script never runs upstream code.

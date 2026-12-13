@@ -1,4 +1,4 @@
-param([string]$Root=(Join-Path $env:LOCALAPPDATA 'ObungaREA'),[switch]$JavaScript,[switch]$Python,[switch]$FlaUI,[switch]$Media)
+param([string]$Root=(Join-Path $env:LOCALAPPDATA 'ObungaREA'),[switch]$JavaScript,[switch]$Python,[switch]$FlaUI,[switch]$Media,[string]$OnlyArchive)
 $ErrorActionPreference='Stop'
 $Root=[IO.Path]::GetFullPath($Root)
 if(!$JavaScript -and !$Python -and !$FlaUI -and !$Media){throw 'Select one or more runtime groups explicitly'}
@@ -28,7 +28,9 @@ if($FlaUI){
 if($Media){
  $lock=Get-Content "$PSScriptRoot\runtime-deps\archives.lock.json" -Raw|ConvertFrom-Json
  $dest=Join-Path $Root 'tools'; New-Item -ItemType Directory -Force $dest|Out-Null
+ if($OnlyArchive -and !(@($lock | Where-Object {$_.id -ceq $OnlyArchive}).Count -eq 1)){throw 'Unknown archive ID'}
  foreach($item in $lock){
+  if($OnlyArchive -and $item.id -cne $OnlyArchive){continue}
   $zip=Join-Path $dest $item.archive
   if(!(Test-Path $zip)){
    curl.exe -fL --max-time 180 -o "$zip.partial" $item.url

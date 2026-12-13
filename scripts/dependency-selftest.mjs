@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {join,basename} from 'node:path';
+import {root} from './core-store.mjs';
+const cli=join(root,'obunga.mjs');let checks=0;
+function run(label,code,args,error){
+ const r=spawnSync(process.execPath,[cli,...args],{encoding:'utf8',timeout:60000,maxBuffer:2*1024*1024,windowsHide:true,shell:false});
+ assert.equal(r.status,code,label+': '+r.stderr);
+ if(error)assert.match(r.stderr,error,label);
+ checks++;console.log('PASS '+label);return r.stdout.trim();
+}
+const dir=run('new session',0,['new-session']),id=basename(dir);
+writeFileSync(join(dir,'scope.md'),'Synthetic dependency test; no installation consent.');
+run('workflow',0,['workflow','init',id,'android','rebuild','backend,motion,audio']);
+const plan=JSON.parse(run('task-specific plan',0,['deps','plan',id,'workflow']));
+assert.ok(plan.rows.some(r=>r.id==='maestro'));assert.ok(!plan.rows.some(r=>r.id==='flaui'));
+assert.ok(plan.rows.some(r=>r.id==='whisper-model'&&r.status==='manual'));
+assert.equal(new Set(plan.rows.map(r=>r.id)).size,plan.rows.length);
+const prefix=['deps','apply',id,plan.file,plan.sha256];
+run('reject without decision',1,prefix,/Explicit approve or decline/);
+run('reject unknown selection',1,[...prefix,'approve','not-a-real-tool'],/Not an installable item/);
+run('reject manual selection',1,[...prefix,'approve','whisper-model'],/Not an installable item/);
+run('reject empty approval',1,[...prefix,'approve'],/List unique approved IDs/);
+run('reject digest mismatch',1,['deps','apply',id,plan.file,'0'.repeat(64),'decline'],/digest mismatch/);
+run('decline plan',0,[...prefix,'decline']);
+run('reject replay after decline',1,[...prefix,'approve','not-a-real-tool'],/Plan already decided/);
+const all=JSON.parse(run('full catalog plan',0,['deps','plan',id,'all']));
+assert.ok(all.rows.length>plan.rows.length);
+assert.ok(all.rows.some(r=>r.id==='flaui'));assert.ok(all.rows.some(r=>r.id==='npm'));
+assert.ok(!existsSync(join(root,'dependency-install.lock')));
+console.log(JSON.stringify({pass:true,checks,workflowRows:plan.rows.length,allRows:all.rows.length,counts:all.rows.reduce((a,r)=>(a[r.status]=(a[r.status]??0)+1,a),{}),note:'No dependency download or installation was authorized or performed in this test.'}));

@@ -3,7 +3,7 @@ name: obrea
 description: Unified skill for authorized software study, visual design, screenshots, recordings, independent reconstruction and reproducible verification with REA, Craft Anything, REA Companion and REA Games.
 ---
 
-# OBREA v0.2.3
+# OBREA v0.2.5
 
 ## Mandatory menu
 At each new invocation or new target, present these options in Portuguese and wait for the user's choice. If the user already selected one, confirm it instead. Never ask again in the same confirmed scope.
@@ -59,3 +59,9 @@ Read CORE_SYSTEMS.md. At session start or resume use memory resume ID and workfl
 
 ## Advanced unified systems
 Read ADVANCED_SYSTEMS.md. Once scope is confirmed, use Smart Planner with a session goal artifact, then initialize the shared workflow. Use dependencies and architecture during inventory, discovery during observation, graph during specification, design and motion only where relevant, benchmark and regression with actual measured records before accepting changes, recovery at resume, and auditor after recording handoff before delivery. Every report belongs to the same session and is indexed in memory. Treat inferred architecture and unknowns explicitly, not as recovered facts. Use the secure updater only for separately authorized maintenance: it checks locally signed packages and stages them, never installs automatically. No production key/channel is configured. Do not mistake fixture tests or supplied measurements for full external app validation.
+
+## Mandatory consolidated dependency consent
+Read DEPENDENCY_CONSENT.md. On initial setup offer one full dependency catalog; for each new confirmed task use deps plan ID workflow immediately after workflow init, before accessing the target or installing tools. Present every missing dependency and all manual/optional requirements together, explain exact group contents, source, purpose, prerequisites, known sizes, costs and licenses, then wait for explicit user approval or rejection. Do not ask repeatedly for items already decided; reuse the same decision within its exact scope. Apply only listed approved IDs using the registered plan hash. If declined, use permitted existing fallbacks or mark blocked. No automatic downloads before consent, no silent transitive group expansion, paid service, elevated install, or model download. New unlisted dependencies need a new consolidated plan and approval. Verify installation and actual functionality separately. A CLI approve argument is not user consent; the agent must receive it first.
+
+## Motion and interaction fidelity
+Read MOTION_INPUT.md. For authorized dynamic work, include matched interaction traces and animation timing as acceptance criteria in observe, motion, crosscheck and refine. Use motion-video track on approved session MP4 with explicit ROI and color; report coverage, resampling and missing frames. Use the gesture and keyboard fixtures for controlled validation only. Preserve timing, order, coordinates and state changes; do not claim native APK gesture or universal Windows keyboard support. Never capture global keystrokes or private content; do not replay input outside a specifically authorized target. Use dependency preflight and local memory. Run motion-input-selftest for the owned fixtures.
