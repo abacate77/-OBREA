@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.2.0",
+  "version": "0.2.2",
   "engines": {
     "rea": {
       "repository": "https://github.com/morluto/rea.git",

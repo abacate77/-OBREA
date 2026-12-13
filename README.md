@@ -91,3 +91,11 @@ UI Automation returned a Pane without InvokePattern on the controlled WinForms b
 ## v0.2.0 - modular expansion
 
 See [MODULES.md](MODULES.md) for all 19 upstream repositories, optional runtimes and route selection; see [MODULE_TESTS.md](MODULE_TESTS.md) for actual smoke-test results and limitations. Install references separately with install-modules.ps1; optional runtime groups with install-runtimes.ps1. The single active skill remains obrea. No external model weights or commercial services are enabled.
+
+## v0.2.1 - unified workflow and CrossCheck
+
+See [WORKFLOW.md](WORKFLOW.md) for the mandatory adaptive plan, evidence gates, bounded refinement and shared module responsibilities. The workflow CLI and PNG comparator passed controlled component tests; this is not an autonomous complete reconstruction engine or a certification of live Codex execution.
+
+## v0.2.2 - core systems
+
+See [CORE_SYSTEMS.md](CORE_SYSTEMS.md) for AutoRefine, persistent per-session memory and managed resource profiles. Run `node obunga.mjs core-selftest` for the owned synthetic regression suite. General project code corrections remain agent-driven and require separate functional acceptance.

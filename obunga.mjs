@@ -44,6 +44,12 @@ case 'mcp-test': {const d=discover(); if(!d.rea){console.error('REA runtime miss
 case 'android-doctor': {const d=discover(); for(const [name,info] of Object.entries({adb:probe(d.adb,['version']),devices:probe(d.adb,['devices']),mumu:probe(d.mumu,['info','-v','all']),scrcpy:probe(d.scrcpy,['--version']),ffmpeg:probe(d.ffmpeg,['-version'])})) console.log(name+': '+info.status);break;}
 case 'session': run(process.execPath,[join(root,'scripts','session-tools.mjs'),...process.argv.slice(3)]);break;
 case 'android-selftest': run(process.execPath,[join(root,'scripts','android-fixture.mjs'),...process.argv.slice(3)]);break;
+case 'core-selftest': run(process.execPath,[join(root,'scripts','core-selftest.mjs')]);break;
+case 'memory': run(process.execPath,[join(root,'scripts','memory.mjs'),...process.argv.slice(3)]);break;
+case 'refine': run(process.execPath,[join(root,'scripts','autorefine.mjs'),...process.argv.slice(3)]);break;
+case 'resource': run(process.execPath,[join(root,'scripts','resource-manager.mjs'),...process.argv.slice(3)]);break;
+case 'crosscheck': run(process.execPath,[join(root,'scripts','crosscheck.mjs'),...process.argv.slice(3)]);break;
+case 'workflow': run(process.execPath,[join(root,'scripts','workflow.mjs'),...process.argv.slice(3)]);break;
 case 'modules': run(process.execPath,[join(root,'scripts','module-router.mjs'),...process.argv.slice(3)]);break;
 case 'module-selftest': run(process.execPath,[join(root,'scripts','module-selftest.mjs'),...process.argv.slice(3)]);break;
 case 'windows-selftest': {
@@ -55,5 +61,5 @@ case 'web-selftest': run(process.execPath,[join(root,'scripts','web-fixture.mjs'
 case 'update-selftest': run(process.execPath,[join(root,'scripts','update-verify.mjs'),'selftest']);break;
 case 'craft-capabilities': if(!existsSync(craft)){console.error('Craft missing');process.exitCode=1;break;}run(craft,['--clean-room','capabilities']);break;
 case 'games-test': if(!existsSync(games)){console.error('Games missing');process.exitCode=1;break;}run(process.execPath,[games,'verify','2048','--port','web']);break;
-default: console.error('Commands: menu, doctor, mcp-test, android-doctor, new-session, session, android-selftest, windows-selftest, modules, module-selftest, web-selftest, update-selftest, craft-capabilities, games-test');process.exitCode=1;
+default: console.error('Commands: menu, doctor, mcp-test, android-doctor, new-session, session, android-selftest, windows-selftest, core-selftest, memory, refine, resource, crosscheck, workflow, modules, module-selftest, web-selftest, update-selftest, craft-capabilities, games-test');process.exitCode=1;
 }

@@ -25,3 +25,4 @@ cache/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+resource-job.lock
