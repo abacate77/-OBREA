@@ -27,7 +27,13 @@ if(!$SkipEngineDownload){
   $exe=Join-Path $folder $craft.cli
   if(!(Test-Path $exe) -or (Get-AuthenticodeSignature $exe).Status -ne 'Valid'){throw 'Craft CLI signature or file check failed'}
 }
-foreach($file in 'engines.lock.json','obunga.mjs'){Copy-Item (Join-Path $source $file) -Destination $Root -Force}
+New-Item -ItemType Directory -Force "$Root\scripts" | Out-Null
+Copy-Item "$source\scripts\*.mjs" "$Root\scripts" -Force
+Copy-Item "$source\scripts\*.ps1" "$Root\scripts" -Force
+foreach($file in 'engines.lock.json','obunga.mjs','modules.lock.json','MODULES.md','MODULE_TESTS.md','install-modules.ps1','install-runtimes.ps1','install-media.ps1','tools.lock.json'){Copy-Item (Join-Path $source $file) -Destination $Root -Force}
+New-Item -ItemType Directory -Force "$Root\runtime-deps","$Root\adapters\flaui" | Out-Null
+Copy-Item "$source\runtime-deps\*" "$Root\runtime-deps" -Force
+Copy-Item "$source\adapters\flaui\*.cs","$source\adapters\flaui\*.csproj" "$Root\adapters\flaui" -Force
 $skill=Join-Path $env:USERPROFILE '.agents\skills\obrea'
 New-Item -ItemType Directory -Force $skill | Out-Null
 if(Test-Path "$skill\SKILL.md"){Copy-Item "$skill\SKILL.md" "$Root\skill-previous-$(Get-Date -Format yyyyMMdd-HHmmss).md"}

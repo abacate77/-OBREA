@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "superpowers",
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "paths": [
+        "skills"
+      ],
+      "group": "brain",
+      "kind": "reference"
+    },
+    {
+      "id": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "commit": "af04b89365600d195ff5bd9c5cb66dbbb00e1c91",
+      "license": "Apache-2.0",
+      "paths": [
+        "skill"
+      ],
+      "group": "design",
+      "kind": "reference"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
+      "license": "MIT",
+      "paths": [
+        ".claude/skills/ui-ux-pro-max",
+        "src/ui-ux-pro-max"
+      ],
+      "group": "design",
+      "kind": "reference"
+    },
+    {
+      "id": "figma",
+      "repo": "openai/plugins",
+      "commit": "31d70cc1dabdeb08f4e12e9b2209de4d262e7f96",
+      "license": "check per component",
+      "paths": [
+        "plugins/figma/skills/figma-use",
+        "plugins/figma/skills/figma-generate-design",
+        "plugins/figma/skills/figma-design-to-code"
+      ],
+      "group": "design",
+      "kind": "reference"
+    },
+    {
+      "id": "hyperframes",
+      "repo": "heygen-com/hyperframes",
+      "commit": "59332085c42a38a470e3332374c24460d22aa6c5",
+      "license": "Apache-2.0",
+      "paths": [
+        "skills/reverse-any-video"
+      ],
+      "group": "motion",
+      "kind": "reference"
+    },
+    {
+      "id": "remotion",
+      "repo": "remotion-dev/remotion",
+      "commit": "1402acd644f01f0e0fec2df408af22825b178c2b",
+      "license": "custom; review before use",
+      "paths": [
+        "packages/skills/skills/remotion-best-practices",
+        "packages/skills/skills/remotion-license"
+      ],
+      "group": "motion",
+      "kind": "reference"
+    },
+    {
+      "id": "gamedev",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+      "license": "Apache-2.0",
+      "paths": [
+        "README.md",
+        "router"
+      ],
+      "group": "gaming",
+      "kind": "reference"
+    },
+    {
+      "id": "playwright-cli",
+      "repo": "microsoft/playwright-cli",
+      "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+      "license": "Apache-2.0",
+      "paths": [
+        "skills/playwright-cli"
+      ],
+      "group": "web",
+      "kind": "reference"
+    },
+    {
+      "id": "flaui",
+      "repo": "FlaUI/FlaUI",
+      "commit": "fd7cc64ab01908a0ae4cc7d05e704caa34f98d16",
+      "license": "MIT",
+      "paths": [
+        "README.md"
+      ],
+      "group": "windows",
+      "kind": "reference"
+    },
+    {
+      "id": "maestro",
+      "repo": "mobile-dev-inc/Maestro",
+      "commit": "3f258a45c0c45ce0b7b9846127e3019e0148ae19",
+      "license": "Apache-2.0",
+      "paths": [
+        "README.md"
+      ],
+      "group": "mobile",
+      "kind": "reference"
+    },
+    {
+      "id": "openai-skills",
+      "repo": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "per-skill LICENSE.txt",
+      "paths": [
+        "skills/.curated/screenshot",
+        "skills/.curated/security-best-practices"
+      ],
+      "group": "qa",
+      "kind": "reference"
+    },
+    {
+      "id": "performance-profiler",
+      "repo": "JayRHa/agent-skills",
+      "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+      "license": "MIT",
+      "paths": [
+        "performance-profiler"
+      ],
+      "group": "performance",
+      "kind": "reference"
+    },
+    {
+      "id": "vercel",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "check per component",
+      "paths": [
+        "skills/react-best-practices",
+        "skills/web-design-guidelines"
+      ],
+      "group": "web",
+      "kind": "reference"
+    },
+    {
+      "id": "paddleocr",
+      "repo": "PaddlePaddle/PaddleOCR",
+      "commit": "5cf92330404ea5860077b488557bdce2268e980e",
+      "license": "Apache-2.0",
+      "paths": [],
+      "group": "vision",
+      "kind": "runtime-candidate"
+    },
+    {
+      "id": "opencv",
+      "repo": "opencv/opencv",
+      "commit": "6d24c76749657d234964e39dd9a0bee852177e31",
+      "license": "Apache-2.0",
+      "paths": [],
+      "group": "vision",
+      "kind": "runtime-candidate"
+    },
+    {
+      "id": "pixelmatch",
+      "repo": "mapbox/pixelmatch",
+      "commit": "40558aa7a835ce822771b564c88b644b455627df",
+      "license": "ISC",
+      "paths": [],
+      "group": "vision",
+      "kind": "runtime-candidate"
+    },
+    {
+      "id": "whisper",
+      "repo": "ggml-org/whisper.cpp",
+      "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "license": "MIT",
+      "paths": [],
+      "group": "audio",
+      "kind": "runtime-candidate"
+    },
+    {
+      "id": "sqlite",
+      "repo": "sqlite/sqlite",
+      "commit": "ddce6cc07a7ef0e507f6832c4b9611af4f8ff224",
+      "license": "public domain; verify build notices",
+      "paths": [],
+      "group": "memory",
+      "kind": "runtime-candidate"
+    },
+    {
+      "id": "onnxruntime",
+      "repo": "microsoft/onnxruntime",
+      "commit": "b416cef17b4ee8f43ecc933c69fbd001a74a6ac1",
+      "license": "MIT",
+      "paths": [],
+      "group": "vision",
+      "kind": "runtime-candidate"
+    }
+  ],
+  "existing": [
+    "ffmpeg",
+    "scrcpy",
+    "adb"
+  ],
+  "note": "Reference checkout is not runtime integration. Do not execute upstream scripts without review. Per-component license governs."
+}
