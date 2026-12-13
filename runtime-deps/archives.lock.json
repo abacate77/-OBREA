@@ -1,0 +1,20 @@
+[
+  {
+    "id": "whisper",
+    "archive": "whisper-b5907.zip",
+    "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+    "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b"
+  },
+  {
+    "id": "java21",
+    "archive": "java21.zip",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+    "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+  },
+  {
+    "id": "maestro",
+    "archive": "maestro.zip",
+    "url": "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/maestro.zip",
+    "sha256": "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff"
+  }
+]
