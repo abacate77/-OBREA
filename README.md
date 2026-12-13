@@ -99,3 +99,7 @@ See [WORKFLOW.md](WORKFLOW.md) for the mandatory adaptive plan, evidence gates, 
 ## v0.2.2 - core systems
 
 See [CORE_SYSTEMS.md](CORE_SYSTEMS.md) for AutoRefine, persistent per-session memory and managed resource profiles. Run `node obunga.mjs core-selftest` for the owned synthetic regression suite. General project code corrections remain agent-driven and require separate functional acceptance.
+
+## v0.2.3 - advanced systems
+
+See [ADVANCED_SYSTEMS.md](ADVANCED_SYSTEMS.md) for the twelve integrated systems and their limits. Run `node obunga.mjs advanced-selftest` for the controlled regression. Signed local update staging is implemented; production distribution remains disabled until key provisioning and installation validation.

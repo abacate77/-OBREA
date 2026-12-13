@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {writeFileSync,readFileSync} from 'node:fs';
+import {join,basename} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {root} from './core-store.mjs';
+const cli=join(root,'obunga.mjs');let checks=0;
+function run(label,expected,args){
+ const r=spawnSync(process.execPath,[cli,...args],{encoding:'utf8',timeout:100000,maxBuffer:4*1024*1024,windowsHide:true,shell:false});
+ assert.equal(r.status,expected,label+': '+r.stderr+' '+r.stdout);
+ console.log('PASS '+label);checks++;return r.stdout.trim();
+}
+const dir=run('session',0,['new-session']),id=basename(dir);
+function put(name,data){writeFileSync(join(dir,name),JSON.stringify(data,null,2))}
+writeFileSync(join(dir,'scope.md'),'Authorized synthetic local OBREA test only.');
+const adv=(name,code,...args)=>JSON.parse(run(name,code,['advanced',name,id,...args]));
+put('goal.json',{platform:'web',mode:'rebuild',states:14,features:['backend','motion']});
+const plan=adv('planner',0,'goal.json');assert.ok(plan.stages.includes('motion'));assert.equal(plan.batches,2);assert.equal(plan.profile,'standard');
+run('workflow init',0,plan.workflowCommand);
+run('scope record',0,['workflow','record',id,'scope','passed','scope.md']);
+run('actual web navigation fixture',0,['web-selftest',id]);
+const nav='web-fixture/navigation.json';
+const discovery=adv('discovery',0,nav);assert.equal(discovery.states.length,3);assert.equal(discovery.unreachable.length,0);
+const design=adv('design',0,nav);assert.ok(design.fonts.length>0);assert.ok(design.colors.length>0);
+put('motion.json',{samples:[{t:0,x:0,y:0},{t:500,x:10,y:0},{t:1000,x:30,y:0}]});
+const motion=adv('motion',0,'motion.json');assert.equal(motion.durationMs,1000);assert.equal(motion.distancePx,30);assert.equal(motion.peakSpeedPxSec,40);
+put('graph.json',{nodes:[{id:'front',type:'frontend',status:'observed',evidence:nav},{id:'back',type:'backend',status:'unknown'},{id:'r1',type:'requirement',status:'planned'},{id:'t1',type:'test',status:'observed',evidence:nav},{id:'e1',type:'evidence',status:'observed',evidence:nav}],edges:[{from:'front',to:'back',type:'depends'},{from:'r1',to:'t1',type:'verified-by'},{from:'r1',to:'e1',type:'supported-by'}]});
+const arch=adv('architecture',0,'graph.json');assert.deepEqual(arch.unknown,['back']);
+const graph=adv('graph',0,'graph.json');assert.equal(graph.uncovered.length,0);
+const deps=adv('dependencies',0);assert.equal(deps.modules.length,19);assert.ok(deps.engines.every(e=>e.pinned));
+put('baseline.json',{metrics:[{id:'latency',value:100,unit:'ms',direction:'lower',tolerance:2}],tests:[{id:'nav',pass:true}]});
+put('candidate.json',{metrics:[{id:'latency',value:80,unit:'ms',direction:'lower'}],tests:[{id:'nav',pass:true}]});
+put('worse.json',{metrics:[{id:'latency',value:120,unit:'ms',direction:'lower'}],tests:[{id:'nav',pass:false}]});
+assert.equal(adv('benchmark',0,'baseline.json','candidate.json').metrics[0].delta,-20);
+assert.equal(adv('regression',0,'baseline.json','candidate.json').pass,true);
+assert.equal(adv('regression',2,'baseline.json','worse.json').pass,false);
+const recovery=adv('recovery',0);assert.equal(recovery.next,'inventory');assert.equal(recovery.invalid.length,0);
+const audit=adv('auditor',2);assert.ok(audit.blockers.includes('handoff'));
+writeFileSync(join(dir,'scope.md'),'Synthetic changed evidence for negative test only.');
+assert.deepEqual(adv('recovery',0).invalid,['scope']);
+const up=JSON.parse(run('secure updater',0,['secure-update','selftest',id]));assert.equal(up.checks,9);
+console.log(JSON.stringify({pass:true,checks,session:id,updaterChecks:up.checks,scope:'owned web fixture and synthetic data; no live third-party target or production updater'}));

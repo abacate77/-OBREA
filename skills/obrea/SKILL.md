@@ -3,7 +3,7 @@ name: obrea
 description: Unified skill for authorized software study, visual design, screenshots, recordings, independent reconstruction and reproducible verification with REA, Craft Anything, REA Companion and REA Games.
 ---
 
-# OBREA v0.2.2
+# OBREA v0.2.3
 
 ## Mandatory menu
 At each new invocation or new target, present these options in Portuguese and wait for the user's choice. If the user already selected one, confirm it instead. Never ask again in the same confirmed scope.
@@ -56,3 +56,6 @@ Read <root>/WORKFLOW.md before beginning. Create or resume ONE session and initi
 
 ## Unified core systems
 Read CORE_SYSTEMS.md. At session start or resume use memory resume ID and workflow status ID; persist approved requirements, decisions, limitations and test summaries via memory note, and index immutable evidence. Before heavy managed work check resource status; use the least sufficient profile with resource run for allowlisted tasks; use resource context to bound and deduplicate approved text inputs. Do not claim hard OS or model-token enforcement. After authorized candidate edits, run matching-state CrossCheck reports and refine evaluate across relevant before/after pairs, then require functional regression tests before keeping the change. If no improvement or regression occurs, stop or revert your own change and record the result; obey the workflow attempt cap. Do not modify original targets. Use core-selftest only for synthetic local regression. No secrets or private data in memory or reports.
+
+## Advanced unified systems
+Read ADVANCED_SYSTEMS.md. Once scope is confirmed, use Smart Planner with a session goal artifact, then initialize the shared workflow. Use dependencies and architecture during inventory, discovery during observation, graph during specification, design and motion only where relevant, benchmark and regression with actual measured records before accepting changes, recovery at resume, and auditor after recording handoff before delivery. Every report belongs to the same session and is indexed in memory. Treat inferred architecture and unknowns explicitly, not as recovered facts. Use the secure updater only for separately authorized maintenance: it checks locally signed packages and stages them, never installs automatically. No production key/channel is configured. Do not mistake fixture tests or supplied measurements for full external app validation.
