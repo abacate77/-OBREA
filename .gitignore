@@ -1,0 +1,12 @@
+engines/
+sessions/
+backups/
+*.zip
+*.exe
+*.log
+*.cany
+*.env
+.env*
+root.txt
+skill-previous-*.md
+node_modules/
